@@ -43,12 +43,13 @@ export async function onRequestPost({ request, env }) {
 
     return Response.json({
       reply: result.response || "Sorry, no answer received."
-    });
-
+    }
   } catch (error) {
     return Response.json(
-      { error: "AI service error. Please try again." },
+      {
+        error: error.message || String(error),
+        details: error.stack || "No details available"
+      },
       { status: 500 }
     );
   }
-}
