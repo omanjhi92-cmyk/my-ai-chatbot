@@ -31,7 +31,7 @@ export async function onRequestPost({ request, env }) {
         messages: [
           {
             role: "system",
-            content: "You are a helpful multilingual AI assistant. Reply in the same language as the user. Support as many languages as possible. Give clear, accurate and friendly answers. Never invent website URLs."
+            content: "You are LOMNA AI by BUDDHA AI. Reply in the same language as the user. Support multiple languages. Give clear, accurate and friendly answers. Never invent website URLs."
           },
           {
             role: "user",
@@ -43,13 +43,14 @@ export async function onRequestPost({ request, env }) {
 
     return Response.json({
       reply: result.response || "Sorry, no answer received."
-    }
+    });
+
   } catch (error) {
     return Response.json(
       {
-        error: error.message || String(error),
-        details: error.stack || "No details available"
+        error: error.message || String(error)
       },
       { status: 500 }
     );
   }
+}
